@@ -54,26 +54,49 @@
   <div class="signup-box">
     <h2>Create Your Account</h2>
     <form id="signupForm">
-      <label for="name">Full Name</label>
-      <input type="text" id="name" name="name" placeholder="Apna naam likhein" required>
-
-      <label for="username">Username</label>
-      <input type="text" id="username" name="username" placeholder="Username chunein" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Apna email likhein" required>
 
       <label for="password">Password</label>
-      <input type="password" id="password" name="password" placeholder="Password banayein" required>
+      <input type="password" id="password" placeholder="Kam az kam 6 characters" minlength="6" required>
 
       <button type="submit">Sign Up</button>
     </form>
-    <p id="msg" style="color: green; text-align: center; margin-top: 12px; font-weight: bold;"></p>
+    <p id="msg" style="text-align: center; margin-top: 12px; font-weight: bold;"></p>
   </div>
 
-  <script>
-    document.getElementById("signupForm").addEventListener("submit", function(e) {
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARp6kCBAK7cUZJLpkhTQ6lbewwOWgF8LE",
+      authDomain: "creator-a4fe1.firebaseapp.com",
+      projectId: "creator-a4fe1",
+      storageBucket: "creator-a4fe1.firebasestorage.app",
+      messagingSenderId: "1072604503876",
+      appId: "1:1072604503876:web:422fa5812f85a507674111",
+      measurementId: "G-M1EM6CN2M6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    document.getElementById("signupForm").addEventListener("submit", async function(e) {
       e.preventDefault();
-      const username = document.getElementById("username").value;
-      document.getElementById("msg").textContent = "Account form submitted for: " + username + " (Demo)";
-      this.reset();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const msg = document.getElementById("msg");
+
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        msg.style.color = "green";
+        msg.textContent = "Account ban gaya: " + email;
+        this.reset();
+      } catch (error) {
+        msg.style.color = "red";
+        msg.textContent = "Error: " + error.message;
+      }
     });
   </script>
 </body>
